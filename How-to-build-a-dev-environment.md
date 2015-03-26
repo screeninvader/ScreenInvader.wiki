@@ -18,7 +18,7 @@ mount -t devpts none dev/pts
 
 ### Install additional dependencies
 <pre>
-apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted
+apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx
 git clone https://github.com/screeninvader/ScreenInvader.git
 </pre>
 
