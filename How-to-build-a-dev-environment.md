@@ -52,6 +52,6 @@ umount /media
 kpartx -dv image.dd
 </pre>
 
-### (Boot it)[wiki/Testing-in-a-VM]
+[Boot it](wiki/Testing-in-a-VM)
 
 
