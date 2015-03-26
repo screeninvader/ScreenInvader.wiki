@@ -33,3 +33,25 @@ cd ScreenInvader
 #using default apt-cacher-ng port 3142 and create the filesystem in directory sifs
 ./bootstrap.sh -p 3142 -d sifs
 </pre>
+
+### Create a disk image for a vm
+<pre>
+./makeimage.sh image.dd
+</pre>
+
+### Mount the second partition of the disk image
+<pre>
+kpartx -av image.dd
+mount /dev/mapper/loopXp2 /media
+</pre>
+
+### Copy the root filesystem
+<pre>
+cp -a sifs/* /media
+umount /media
+kpartx -dv image.dd
+</pre>
+
+### (Boot it)[]
+
+
