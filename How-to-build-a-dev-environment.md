@@ -25,11 +25,11 @@ git clone https://github.com/screeninvader/ScreenInvader.git
 ### Start apt-cacher-ng
 <pre>
 /etc/init.d/apt-cacher-ng start
-</pre
+</pre>
 
 ### Boostrap a ScreenInvader file system 
 <pre>
 cd ScreenInvader
-# using default apt-cacher-ng port 3142 and create the filesystem in directory sifs
+#using default apt-cacher-ng port 3142 and create the filesystem in directory sifs
 ./bootstrap.sh -p 3142 -d sifs
 </pre>
