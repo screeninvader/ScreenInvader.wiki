@@ -18,14 +18,18 @@ mount -t devpts none dev/pts
 
 ### Install additional dependencies
 <pre>
-apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx
+apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng
 git clone https://github.com/screeninvader/ScreenInvader.git
 </pre>
+
+### Start apt-cacher-ng
+<pre>
+/etc/init.d/apt-cacher-ng start
+</pre
 
 ### Boostrap a ScreenInvader file system 
 <pre>
 cd ScreenInvader
-mkdir sifs
-./bootstrap.sh -d sifs
+# using default apt-cacher-ng port 3142 and create the filesystem in directory sifs
+./bootstrap.sh -p 3142 -d sifs
 </pre>
-
