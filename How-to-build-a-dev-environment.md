@@ -18,7 +18,7 @@ mount -t devpts none dev/pts
 
 ### Install additional dependencies
 <pre>
-apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng extlinux
+apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng makepasswd extlinux
 git clone https://github.com/screeninvader/ScreenInvader.git
 </pre>
 
