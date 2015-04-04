@@ -27,7 +27,7 @@ We will start with building a debian wheezy chroot with all required tools and d
     git clone https://github.com/screeninvader/ScreenInvader.git
     cd ScreenInvader
     #using apt-cacher-ng port 3142 (-p), install extra packages (-x) and create the filesystem in directory sifs
-    ./bootstrap.sh -x -p 3142 sifs
+    ./bootstrap.sh -a amd64 -x -p 3142 sifs
 
 ### Create a disk image for a vm
 
