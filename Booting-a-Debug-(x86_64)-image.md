@@ -1,0 +1,1 @@
+This is a guide on how to build a ScreenInvader Debug (_x86_64_) VM image.
