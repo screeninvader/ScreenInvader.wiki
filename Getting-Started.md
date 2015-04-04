@@ -1,6 +1,6 @@
 # Getting Started - for Users
 
-[Read the Wiki](https://github.com/screeninvader/ScreenInvader/wiki/How-to-build-a-dev-environment)
+[Read the Wiki](https://github.com/screeninvader/ScreenInvader/wiki)
 
 # Getting Started - for Development
 
