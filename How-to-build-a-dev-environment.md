@@ -24,7 +24,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 ### Create a GPG Key for package signing
 
-   gpg --gen-key
+    gpg --gen-key
 
 ### Boostrap a ScreenInvader file system 
 
