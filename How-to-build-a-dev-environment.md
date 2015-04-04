@@ -16,7 +16,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 ### Install additional dependencies
 
-    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core
+    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig
 
 ### Start apt-cacher-ng
 
