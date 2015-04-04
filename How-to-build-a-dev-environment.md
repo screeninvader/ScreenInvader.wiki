@@ -22,6 +22,10 @@ We will start with building a debian wheezy chroot with all required tools and d
 
     /etc/init.d/apt-cacher-ng start
 
+### Create a GPG Key for package signing
+
+   gpg --gen-key
+
 ### Boostrap a ScreenInvader file system 
 
     git clone https://github.com/screeninvader/ScreenInvader.git
