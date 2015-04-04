@@ -8,7 +8,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 ### Setup the chroot environment
 
     mount --bind /dev ScreenInvaderBuild/dev
-    chroot ScreenInvaderBuild
+    chroot ScreenInvaderBuild /bin/bash
     mount -t proc none proc
     mount -t sysfs none sys
     mount -t tmpfs none tmp
