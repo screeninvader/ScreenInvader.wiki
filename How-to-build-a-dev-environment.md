@@ -2,53 +2,47 @@ This a guide on how to build a ScreenInvader development environment. By followi
 We will start with building a debian wheezy chroot with all required tools and dependencies and use that to create the actual Screeninvader image.
 
 ### Debootstrap a debian wheezy with build essentials
-<pre>
-debootstrap --variant=buildd --arch amd64 wheezy ScreenInvaderBuild/ http://ftp.de.debian.org/debian
-</pre>
+
+    debootstrap --variant=buildd --arch amd64 wheezy ScreenInvaderBuild/ http://ftp.de.debian.org/debian
+
 ### Setup the chroot environment
-<pre>
-mount --bind /dev ScreenInvaderBuild/dev
-chroot ScreenInvaderBuild
-mount -t proc none proc
-mount -t sysfs none sys
-mount -t tmpfs none tmp
-mount -t devpts none dev/pts
-</pre>
+
+    mount --bind /dev ScreenInvaderBuild/dev
+    chroot ScreenInvaderBuild
+    mount -t proc none proc
+    mount -t sysfs none sys
+    mount -t tmpfs none tmp
+    mount -t devpts none dev/pts
 
 ### Install additional dependencies
-<pre>
-apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux
-</pre>
+
+    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux
 
 ### Start apt-cacher-ng
-<pre>
-/etc/init.d/apt-cacher-ng start
-</pre>
+
+    /etc/init.d/apt-cacher-ng start
 
 ### Boostrap a ScreenInvader file system 
-<pre>
-git clone https://github.com/screeninvader/ScreenInvader.git
-cd ScreenInvader
-#using default apt-cacher-ng port 3142 (-p), install extra packages (-x) and create the filesystem in directory sifs
-./bootstrap.sh -x -p 3142 sifs
-</pre>
 
-### Create a disk image for a vm and install extlinux (-x)
-<pre>
-./makeimage.sh -x image.dd
-</pre>
+    git clone https://github.com/screeninvader/ScreenInvader.git
+    cd ScreenInvader
+    #using apt-cacher-ng port 3142 (-p), install extra packages (-x) and create the filesystem in directory sifs
+    ./bootstrap.sh -x -p 3142 sifs
+
+### Create a disk image for a vm
+
+    # (-x) install extlinux
+    ./makeimage.sh -x image.dd
 
 ### Mount the second partition of the disk image
-<pre>
-kpartx -av image.dd
-mount /dev/mapper/loopXp2 /media
-</pre>
+
+    kpartx -av image.dd
+    mount /dev/mapper/loopXp2 /media
 
 ### Copy the root filesystem
-<pre>
-cp -a sifs/* /media
-umount /media
-kpartx -dv image.dd
-</pre>
+
+    cp -a sifs/* /media
+    umount /media
+    kpartx -dv image.dd
 
 ### [Boot it](Testing-in-a-VM)
