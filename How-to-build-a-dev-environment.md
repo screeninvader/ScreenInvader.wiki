@@ -14,6 +14,10 @@ We will start with building a debian wheezy chroot with all required tools and d
     mount -t tmpfs none tmp
     mount -t devpts none dev/pts
 
+
+*** At this point you are in the chroot environment
+
+
 #### Install additional dependencies
 
     apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig
@@ -26,7 +30,11 @@ We will start with building a debian wheezy chroot with all required tools and d
 
     gpg --gen-key
 
+*** ??? Is this supposed to be run in the chroot?  gpg complains about not being able to access the external home folder .. ???
+
 #### Boostrap a ScreenInvader file system 
+
+*** ??? In the chroot? ???
 
     git clone https://github.com/screeninvader/ScreenInvader.git
     cd ScreenInvader
