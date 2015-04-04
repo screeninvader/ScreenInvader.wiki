@@ -10,7 +10,7 @@ debootstrap --variant=buildd --arch amd64 wheezy ScreenInvaderBuild/ http://ftp.
 mount --bind /dev ScreenInvaderBuild/dev
 chroot ScreenInvaderBuild
 mount -t proc none proc
-mount -t sys none sysfs
+mount -t sysfs none sys
 mount -t tmpfs none tmp
 mount -t devpts none dev/pts
 </pre>
