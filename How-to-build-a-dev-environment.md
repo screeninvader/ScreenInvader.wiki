@@ -45,4 +45,4 @@ We will start with building a debian wheezy chroot with all required tools and d
     umount /media
     kpartx -dv image.dd
 
-### [Boot it](Testing-in-a-VM)
+### [Boot it](https://github.com/screeninvader/ScreenInvader/wiki/Booting-a-Debug-(x86_64)-image)
