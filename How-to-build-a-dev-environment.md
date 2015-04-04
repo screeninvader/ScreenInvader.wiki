@@ -1,6 +1,5 @@
-This document is a work in progress and by no means complete or functional.
-
-Following commands will be executed as root user.
+This a guide on how to build a ScreenInvader development environment. By following it you'll build a ScreenInvader _x86_64_ VM image that you can boot and use to implement and test new features.
+We will start with building a debian wheezy chroot with all required tools and dependencies and use that to create the actual Screeninvader image.
 
 ### Debootstrap a debian wheezy with build essentials
 <pre>
@@ -18,8 +17,7 @@ mount -t devpts none dev/pts
 
 ### Install additional dependencies
 <pre>
-apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng makepasswd extlinux
-git clone https://github.com/screeninvader/ScreenInvader.git
+apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux
 </pre>
 
 ### Start apt-cacher-ng
@@ -29,14 +27,15 @@ git clone https://github.com/screeninvader/ScreenInvader.git
 
 ### Boostrap a ScreenInvader file system 
 <pre>
+git clone https://github.com/screeninvader/ScreenInvader.git
 cd ScreenInvader
-#using default apt-cacher-ng port 3142 and create the filesystem in directory sifs
-./bootstrap.sh -p 3142 -d sifs
+#using default apt-cacher-ng port 3142 (-p), install extra packages (-x) and create the filesystem in directory sifs
+./bootstrap.sh -x -p 3142 sifs
 </pre>
 
-### Create a disk image for a vm
+### Create a disk image for a vm and install extlinux (-x)
 <pre>
-./makeimage.sh image.dd
+./makeimage.sh -x image.dd
 </pre>
 
 ### Mount the second partition of the disk image
@@ -53,5 +52,3 @@ kpartx -dv image.dd
 </pre>
 
 ### [Boot it](Testing-in-a-VM)
-
-
