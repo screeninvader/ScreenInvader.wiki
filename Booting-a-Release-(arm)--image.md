@@ -19,7 +19,7 @@ apt-get install qemu-system
 You'll need to replace image.dd with a screeninvader image file.
 
 <pre>
-qemu-system-arm -M vexpress-a9 -kernel vmlinuz-3.2.0-4-vexpress -initrd initrd.img-3.2.0-4-vexpress -append root=/dev/mmcblk0p2 -drive if=sd,cache=unsafe,file=image.dd -sdl -net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22 -net nic
+qemu-system-arm -M vexpress-a9 -kernel vmlinuz-3.2.0-4-vexpress -initrd initrd.img-3.2.0-4-vexpress -append root=/dev/mmcblk0p2 -drive if=sd,cache=unsafe,file=image.dd -sdl -net user,hostfwd=tcp::2222-:22,hostfwd=tcp::8000-:80,hostfwd=tcp::8080-:8080, -net nic
 </pre>
 
-Note that "-net user,hostfwd=tcp::5555-:80,hostfwd=tcp::5556-:22" does not allow any incoming network traffic to the guest system except for tcp connections on port 5555 and 5556 of the host system which are forwarded to the webserver and ssh server of the guest system. Please refer to the qemu documentation for more information on how to configure network settings.
+Note that "-net user,hostfwd=tcp::2222-:22,hostfwd=tcp::8000-:80,hostfwd=tcp::8080-:8080" does not allow any incoming network traffic to the guest system except for tcp connections on port 2222, 8000 and 8080 of the host system which are forwarded to the webserver and ssh server of the guest system. Please refer to the qemu documentation for more information on how to configure network settings.
