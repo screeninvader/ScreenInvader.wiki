@@ -28,18 +28,25 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Create a GPG Key for package signing
 
+* You may first need to install rng-tools to generate enough entropy in the debroot:
+
+    apt-get install rng-tools && echo HRNGDEVICE=/dev/urandom >> /etc/default/rng-tools && /etc/init.d/rng-tools start
+
+* Then, generate a key:
+
     gpg --gen-key
 
-*** ??? Is this supposed to be run in the chroot?  gpg complains about not being able to access the external home folder .. ???
+(If gpg complains about needing a folder, make it in the debroot..)
 
 #### Boostrap a ScreenInvader file system 
 
-*** ??? In the chroot? ???
+(Remember - in the debroot)
 
     git clone https://github.com/screeninvader/ScreenInvader.git
     cd ScreenInvader
     #using apt-cacher-ng port 3142 (-p), install extra packages (-x) and create the filesystem in directory sifs
     ./bootstrap.sh -a amd64 -x -p 3142 sifs
+    # (This can take a little while, be patient..)
 
 #### Create a disk image for a vm
 
