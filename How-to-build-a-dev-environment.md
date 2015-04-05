@@ -52,7 +52,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
     ./bootstrap -p3142 -u chroot
 
-    # that will only update the core packages which are composed from the src tree
+This will only update the core packages which are composed from the src tree
 
 
 #### Create a disk image for a vm
