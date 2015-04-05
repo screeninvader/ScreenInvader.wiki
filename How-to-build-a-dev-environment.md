@@ -48,6 +48,11 @@ We will start with building a debian wheezy chroot with all required tools and d
     ./bootstrap.sh -a amd64 -x -p 3142 sifs
     # (This can take a little while, be patient..)
 
+* Later on you can update the stuff in the src directory and rerun bootstrap like this:
+    ./bootstrap -p3142 -u chroot
+    # that will only update the core packages which are composed from the src tree
+
+
 #### Create a disk image for a vm
 
     # (-x) install extlinux
