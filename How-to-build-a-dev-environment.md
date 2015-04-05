@@ -44,7 +44,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 #### Create a disk image for a vm
 
     # (-x) install extlinux
-    ./makeimage.sh -x image.dd
+    ./makeimage.sh -s 4000 -x image.dd
 
 #### Mount the second partition of the disk image
 
