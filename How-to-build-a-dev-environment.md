@@ -63,7 +63,8 @@ This will only update the core packages which are composed from the src tree
 #### Mount the second partition of the disk image
 
     kpartx -av image.dd
-    mount /dev/mapper/loopXp2 /media
+    mount /dev/mapper/loop0p2 /media
+    
 
 #### Copy the root filesystem
 
