@@ -11,24 +11,23 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### "chroot in" to the chroot environment
     chroot ScreenInvaderBuild /bin/bash
+
+#### *** At this point you are in the chroot environment
+
     mount -t proc none proc
     mount -t sysfs none sys
     mount -t tmpfs none tmp
     mount -t devpts none dev/pts
 
-
-*** At this point you are in the chroot environment
-
-
-#### Install additional dependencies
+#### Install additional dependencies in the chroot build-environment
 
     apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig
 
-#### Start apt-cacher-ng
+#### Start apt-cacher-ng in chroot
 
     /etc/init.d/apt-cacher-ng start
 
-#### Create a GPG Key for package signing
+#### Create a local GPG Key for package signing
 
 * You may first need to install rng-tools to generate enough entropy in the debroot:
 
@@ -38,7 +37,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
     gpg --gen-key
 
-(If gpg complains about needing a folder, make it in the debroot..)
+(If gpg complains about needing a folder, make it in the debroot and retry..)
 
 #### Boostrap a ScreenInvader file system 
 
