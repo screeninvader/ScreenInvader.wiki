@@ -1,5 +1,5 @@
 
-This a guide for how to build a ScreenInvader development environment in the form of a QEMU-bootable disk image with _x86_64_ as the target ScreenInvader host architecture, allowing a ScreenInvader instance on commodity (PC) hardware.  
+This a guide for how to build a ScreenInvader development environment in the form of a QEMU-bootable disk image with _x86_64_ as the target ScreenInvader host architecture, allowing a ScreenInvader instance on common (PC) hardware.  
 
 By following these steps, you'll build a virtual ScreenInvader that you can boot and use to implement and test new features, or even just use as an at-home ScreenInvader for your installation.
 
