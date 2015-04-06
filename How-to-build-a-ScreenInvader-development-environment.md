@@ -1,4 +1,8 @@
-This a guide on how to build a ScreenInvader development environment. By following it you'll build a ScreenInvader _x86_64_ VM image that you can boot and use to implement and test new features.
+
+This a guide for how to build a ScreenInvader development environment in the form of a QEMU-bootable disk image with _x86_64_ as the target ScreenInvader host architecture, allowing a ScreenInvader instance on commodity (PC) hardware.  
+
+By following these steps, you'll build a virtual ScreenInvader that you can boot and use to implement and test new features, or even just use as an at-home ScreenInvader for your installation.
+
 We will start with building a debian wheezy chroot with all required tools and dependencies and use that to create the actual Screeninvader image.
 
 #### Debootstrap a debian wheezy with build essentials
