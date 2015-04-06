@@ -50,7 +50,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 * Later on you can update the stuff in the src directory and rerun bootstrap like this:
 
-    ./bootstrap -p3142 -u chroot
+    ./bootstrap -p3142 -u sifs
 
 This will only update the core packages which are composed from the src tree
 
