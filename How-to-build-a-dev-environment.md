@@ -5,9 +5,11 @@ We will start with building a debian wheezy chroot with all required tools and d
 
     debootstrap --variant=buildd --arch amd64 wheezy ScreenInvaderBuild/ http://ftp.de.debian.org/debian
 
-#### Setup the chroot environment
+#### Setup the chroot environment to bind /dev tree
 
     mount --bind /dev ScreenInvaderBuild/dev
+
+#### "chroot in" to the chroot environment
     chroot ScreenInvaderBuild /bin/bash
     mount -t proc none proc
     mount -t sysfs none sys
@@ -40,7 +42,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Boostrap a ScreenInvader file system 
 
-(Remember - in the debroot)
+*** Remember: At this point you are in the chroot environment
 
     git clone https://github.com/screeninvader/ScreenInvader.git
     cd ScreenInvader
@@ -48,28 +50,33 @@ We will start with building a debian wheezy chroot with all required tools and d
     ./bootstrap.sh -a amd64 -x -p 3142 sifs
     # (This can take a little while, be patient..)
 
-* Later on you can update the stuff in the src directory and rerun bootstrap like this:
+* After you build this image, you can later update the stuff in the src directory and rerun bootstrap like this:
 
-    ./bootstrap -p3142 -u sifs
+````./bootstrap -p3142 -u sifs````
 
 This will only update the core packages which are composed from the src tree
 
+#### Leave the chroot environment
 
-#### Create a disk image for a vm
+    $ exit
 
-    # (-x) install extlinux
-    ./makeimage.sh -s 4000 -x image.dd
+#### Create a ~400meg disk image for ScreenInvader
 
-#### Mount the second partition of the disk image
+    ./makeimage.sh -s 4000 -x ScreenInvader.dd
 
-    kpartx -av image.dd
+#### Now, move in to it - Mount the second partition of the disk image
+
+    kpartx -av ScreenInvader.dd
     mount /dev/mapper/loop0p2 /media
     
-
 #### Copy the root filesystem
 
     cp -a sifs/* /media
-    umount /media
-    kpartx -dv image.dd
 
-#### [Boot it](https://github.com/screeninvader/ScreenInvader/wiki/Booting-a-Debug-(x86_64)-image)
+#### Finish moving in - disconnect the media
+    umount /media
+
+#### Finally dismount the loops:
+    kpartx -dv ScreenInvader.dd
+
+#### [Boot your newly-made ScreenInvader.dd image](https://github.com/screeninvader/ScreenInvader/wiki/Booting-a-Debug-(x86_64)-image)
