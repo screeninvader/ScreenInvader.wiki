@@ -31,7 +31,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 * You may first need to install rng-tools to generate enough entropy in the debroot:
 
-    apt-get install rng-tools && echo HRNGDEVICE=/dev/urandom >> /etc/default/rng-tools && /etc/init.d/rng-tools start
+````apt-get install rng-tools && echo HRNGDEVICE=/dev/urandom >> /etc/default/rng-tools && /etc/init.d/rng-tools start````
 
 * Then, generate a key:
 
