@@ -47,13 +47,13 @@ We will start with building a debian wheezy chroot with all required tools and d
     cd ScreenInvader
     #using apt-cacher-ng port 3142 (-p), install extra packages (-x) and create the filesystem in directory sifs
     ./bootstrap.sh -a amd64 -x -p 3142 sifs
-    # (This can take a little while, be patient..)
+    
 
-* (After you build this sifs image, you can later update it with new code from the src directory.  To do this, later, re-enter the chroot environment, and then rerun bootstrap.sh like this:
+* This can take a little while because of option (-x) which builds everything, so be patient.  After this sifs image is built, it can later be updated with new code from the src directory.  To do this, later, re-enter the chroot environment, and then rerun bootstrap.sh like this:
 
 ````./bootstrap -p3142 -u sifs````
 
-This will only update the core packages which are composed from the src tree.  You can hopefully re-use the VM image as a host, for mostly new code..)
+This will only update the core packages which are composed from the src tree.
 
 #### To continue to make a bootable image, now Leave the chroot Environment
 
