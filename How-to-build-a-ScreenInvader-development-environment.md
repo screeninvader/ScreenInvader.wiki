@@ -45,14 +45,13 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Bootstrap a ScreenInvader file system 
 
-*** Remember: At this point you are in the chroot environment
+*** Remember: At this point you are in the chroot environment, which will build ScreenInvader from the source repository:
 
     git clone https://github.com/screeninvader/ScreenInvader.git
     cd ScreenInvader
     #using apt-cacher-ng port 3142 (-p), install extra packages (-x) and create the filesystem in directory sifs
     ./bootstrap.sh -a amd64 -x -p 3142 sifs
     
-
 * This can take a little while because of option (-x) which builds everything, so be patient.  After this sifs image is built, it can later be updated with new code from the src directory.  To do this, later, re-enter the chroot environment, and then rerun bootstrap.sh like this:
 
 ````./bootstrap -p3142 -u sifs````
