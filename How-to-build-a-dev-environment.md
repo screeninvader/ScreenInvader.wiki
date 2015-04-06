@@ -35,11 +35,11 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 * Then, generate a key:
 
-    gpg --gen-key
+````gpg --gen-key````
 
-(If gpg complains about needing a folder, make it in the debroot and retry..)
+* If gpg complains about needing a local (chroot) folder to store the key, make it in the debroot and retry..
 
-#### Boostrap a ScreenInvader file system 
+#### Bootstrap a ScreenInvader file system 
 
 *** Remember: At this point you are in the chroot environment
 
