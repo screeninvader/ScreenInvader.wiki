@@ -49,13 +49,13 @@ We will start with building a debian wheezy chroot with all required tools and d
     ./bootstrap.sh -a amd64 -x -p 3142 sifs
     # (This can take a little while, be patient..)
 
-* After you build this image, you can later update the stuff in the src directory and rerun bootstrap like this:
+* (After you build this sifs image, you can later update it with new code from the src directory.  To do this, later, re-enter the chroot environment, and then rerun bootstrap.sh like this:
 
 ````./bootstrap -p3142 -u sifs````
 
-This will only update the core packages which are composed from the src tree
+This will only update the core packages which are composed from the src tree.  You can hopefully re-use the VM image as a host, for mostly new code..)
 
-#### Leave the chroot environment
+#### To continue to make a bootable image, now Leave the chroot Environment
 
     $ exit
 
@@ -63,19 +63,22 @@ This will only update the core packages which are composed from the src tree
 
     ./makeimage.sh -s 4000 -x ScreenInvader.dd
 
-#### Now, move in to it - Mount the second partition of the disk image
+#### Now, move in to it as a fresh disk image: 
 
+    #mount the second partition of the disk image - your loopback #'s may differ!
     kpartx -av ScreenInvader.dd
     mount /dev/mapper/loop0p2 /media
     
-#### Copy the root filesystem
+#### Copy the root filesystem from the newly generated sifs/ tree from above
 
     cp -a sifs/* /media
 
-#### Finish moving in - disconnect the media
+#### Finished with the disk image  - disconnect the media
     umount /media
 
 #### Finally dismount the loops:
     kpartx -dv ScreenInvader.dd
+
+* ScreenInvader.dd file will now contain a bootable virtual image for your needs:
 
 #### [Boot your newly-made ScreenInvader.dd image](https://github.com/screeninvader/ScreenInvader/wiki/Booting-a-Debug-(x86_64)-image)
