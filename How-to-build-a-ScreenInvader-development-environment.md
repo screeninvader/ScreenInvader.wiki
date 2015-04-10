@@ -54,7 +54,7 @@ We will start with building a debian wheezy chroot with all required tools and d
     
 * This can take a little while because of option (-x) which builds everything, so be patient.  After this sifs image is built, it can later be updated with new code from the src directory.  To do this, later, re-enter the chroot environment, and then rerun bootstrap.sh like this:
 
-````./bootstrap -p3142 -u sifs````
+````./bootstrap.sh -p3142 -u sifs````
 
 This will only update the core packages which are composed from the src tree.
 
