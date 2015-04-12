@@ -35,17 +35,17 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Create a local GPG Key for package signing
 
-* You may first need to install rng-tools to generate enough entropy in the debroot:
+You may first need to install rng-tools to generate enough entropy in the debroot:
 
     apt-get install rng-tools
     echo HRNGDEVICE=/dev/urandom >> /etc/default/rng-tools
     /etc/init.d/rng-tools start
 
-* Then, generate a key:
+Then, generate a key:
 
     gpg --gen-key
 
-* If gpg complains about needing a local (chroot) folder to store the key, make it in the debroot and retry..
+If gpg complains about needing a local (chroot) folder to store the key, make it in the debroot and retry..
 
 #### Bootstrap a ScreenInvader file system 
 
