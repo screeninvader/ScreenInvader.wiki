@@ -7,7 +7,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Debootstrap a debian wheezy with build essentials
 
-    debootstrap --variant=buildd --arch amd64 wheezy ScreenInvaderBuild/ http://ftp.de.debian.org/debian
+    debootstrap --variant=buildd --arch amd64 wheezy ScreenInvaderBuild/ http://debian.inode.at/debian
 
 #### Setup the chroot environment to bind /dev tree
 
@@ -25,7 +25,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Install additional dependencies in the chroot build-environment
 
-    echo "deb http://ftp.us.debian.org/debian wheezy-backports main" >> /etc/apt/sources.list
+    echo "deb http://debian.inode.at/debian wheezy-backports main" >> /etc/apt/sources.list
     apt-get update
     apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs
 
@@ -37,11 +37,13 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 * You may first need to install rng-tools to generate enough entropy in the debroot:
 
-````apt-get install rng-tools && echo HRNGDEVICE=/dev/urandom >> /etc/default/rng-tools && /etc/init.d/rng-tools start````
+    apt-get install rng-tools
+    echo HRNGDEVICE=/dev/urandom >> /etc/default/rng-tools
+    /etc/init.d/rng-tools start
 
 * Then, generate a key:
 
-````gpg --gen-key````
+    gpg --gen-key
 
 * If gpg complains about needing a local (chroot) folder to store the key, make it in the debroot and retry..
 
@@ -54,9 +56,9 @@ We will start with building a debian wheezy chroot with all required tools and d
     #using apt-cacher-ng port 3142 (-p), install extra packages (-x) and create the filesystem in directory sifs
     ./bootstrap.sh -a amd64 -x -p 3142 sifs
     
-* This can take a little while because of option (-x) which builds everything, so be patient.  After this sifs image is built, it can later be updated with new code from the src directory.  To do this, later, re-enter the chroot environment, and then rerun bootstrap.sh like this:
+* This can take a little while, so be please patient. After this sifs file system is built, it can later be updated with new code from the src directory.  To do this, later, re-enter the chroot environment, and then rerun bootstrap.sh like this:
 
-````./bootstrap.sh -p3142 -u sifs````
+    ./bootstrap.sh -p3142 -u sifs
 
 This will only update the core packages which are composed from the src tree.
 
@@ -64,13 +66,14 @@ This will only update the core packages which are composed from the src tree.
 
     $ exit
 
-#### Create a ~400meg disk image for ScreenInvader
+#### Create a ~4000MB disk image for ScreenInvader
 
+    # -x = install extlinux
     ./makeimage.sh -s 4000 -x ScreenInvader.dd
 
 #### Now, move in to it as a fresh disk image: 
 
-    #mount the second partition of the disk image - your loopback #'s may differ!
+    # mount the second partition of the disk image - your loopback #'s may differ!
     kpartx -av ScreenInvader.dd
     mount /dev/mapper/loop0p2 /media
     
@@ -79,9 +82,11 @@ This will only update the core packages which are composed from the src tree.
     cp -a sifs/* /media
 
 #### Finished with the disk image  - disconnect the media
+
     umount /media
 
 #### Finally dismount the loops:
+
     kpartx -dv ScreenInvader.dd
 
 * ScreenInvader.dd file will now contain a bootable virtual image for your needs:
