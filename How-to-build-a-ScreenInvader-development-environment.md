@@ -49,14 +49,14 @@ If gpg complains about needing a local (chroot) folder to store the key, make it
 
 #### Bootstrap a ScreenInvader file system 
 
-*** Remember: At this point you are in the chroot environment, which will build ScreenInvader from the source repository:
+Remember: At this point you are in the chroot environment, which will build ScreenInvader from the source repository:
 
     git clone https://github.com/screeninvader/ScreenInvader.git
     cd ScreenInvader
     #using apt-cacher-ng port 3142 (-p), install extra packages (-x) and create the filesystem in directory sifs
     ./bootstrap.sh -a amd64 -x -p 3142 sifs
     
-* This can take a little while, so be please patient. After this sifs file system is built, it can later be updated with new code from the src directory.  To do this, later, re-enter the chroot environment, and then rerun bootstrap.sh like this:
+This can take a little while, so be please patient. After this sifs file system is built, it can later be updated with new code from the src directory.  To do this, later, re-enter the chroot environment, and then rerun bootstrap.sh like this:
 
     ./bootstrap.sh -p3142 -u sifs
 
@@ -89,6 +89,6 @@ This will only update the core packages which are composed from the src tree.
 
     kpartx -dv ScreenInvader.dd
 
-* ScreenInvader.dd file will now contain a bootable virtual image for your needs:
+ScreenInvader.dd file will now contain a bootable virtual image for your needs:
 
 #### [Boot your newly-made ScreenInvader.dd image](https://github.com/screeninvader/ScreenInvader/wiki/Booting-a-Debug-(x86_64)-image)
