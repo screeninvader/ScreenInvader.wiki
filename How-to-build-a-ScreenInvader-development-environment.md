@@ -1,7 +1,7 @@
 
 This a guide for how to build a ScreenInvader development environment in the form of a QEMU-bootable disk image with _x86_64_ as the target ScreenInvader host architecture, allowing a ScreenInvader instance on common (PC) hardware.  
 
-By following these steps, you'll build a virtual ScreenInvader that you can boot and use to implement and test new features, or even just use as an at-home ScreenInvader for your installation.
+By following these steps, you'll build a virtual ScreenInvader that you can boot and use to implement and test new features.
 
 We will start with building a debian wheezy chroot with all required tools and dependencies and use that to create the actual Screeninvader image.
 
@@ -25,7 +25,9 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Install additional dependencies in the chroot build-environment
 
-    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig
+    echo "deb http://ftp.us.debian.org/debian wheezy-backports main" >> /etc/apt/sources.list
+    apt-get update
+    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs
 
 #### Start apt-cacher-ng in chroot
 
