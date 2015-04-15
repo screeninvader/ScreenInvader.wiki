@@ -25,7 +25,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Install additional dependencies in the chroot build-environment
 
-    echo "deb http://debian.inode.at/debian wheezy-backports main" >> /etc/apt/sources.list
+    echo "deb http://debian.inode.at/debian sid main" >> /etc/apt/sources.list
     dpkg --add-architecture armhf
     apt-get update
     apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs g++-arm-linux-gnueabihf u-boot-tools
