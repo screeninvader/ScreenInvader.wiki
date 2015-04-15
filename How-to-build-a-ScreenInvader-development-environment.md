@@ -29,6 +29,7 @@ We will start with building a debian wheezy chroot with all required tools and d
     dpkg --add-architecture armhf
     apt-get update
     apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs g++-arm-linux-gnueabihf u-boot-tools
+    ln -s /usr/bin/arm-linux-gnueabihf-gcc-4.9 /usr/bin/arm-linux-gnueabihf-gcc
 
 #### Start apt-cacher-ng in chroot
 
