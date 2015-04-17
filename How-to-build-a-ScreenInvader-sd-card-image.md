@@ -57,27 +57,3 @@ This takes up to an hour. please be patient.
 screeninvader.dd file will now contain a bootable virtual image for your needs:
 
 #### [Boot your newly-made ScreenInvader.dd image](https://github.com/screeninvader/ScreenInvader/wiki/Booting-a-Debug-(x86_64)-image)
-
-#### Setting up the frontend:
-
-first clone outta_space:
-```
-git clone https://github.com/screeninvader/outta_space
-```
-install build and production dependencies
-```
-npm install
-```
-run the app once to build the dependencies:
-```
-npm start
-```
-at this point you should be able to:
-```
-xdg-open /path/to/outta_space/index.html
-```
-the theme 'should just work'(tm)
-
-to get the theme into production use rsync or scp
-
-command line interfaces for all of those features coming soon.
