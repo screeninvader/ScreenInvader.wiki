@@ -49,6 +49,8 @@ If gpg complains about needing a local (chroot) folder to store the key, make it
 #### Make a ScreenInvader disk image
 This takes up to an hour. please be patient.
 
+    git clone https://github.com/screeninvader/ScreenInvader
+    cd ScreenInvader
     make debug
 
 screeninvader.dd file will now contain a bootable virtual image for your needs:
