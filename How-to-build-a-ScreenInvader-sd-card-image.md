@@ -29,9 +29,10 @@ We will start with building a debian wheezy chroot with all required tools and d
     ln -s /usr/bin/arm-linux-gnueabihf-gcc-4.9 /usr/bin/arm-linux-gnueabihf-gcc
     ln -s /usr/bin/nodejs /usr/bin/node
 
-#### Start apt-cacher-ng in chroot
+#### Start apt-cacher-ng and binfmt-support in chroot
 
     /etc/init.d/apt-cacher-ng start
+    /etc/init.d/binfmt-support start
 
 #### Create a local GPG Key for package signing
 
