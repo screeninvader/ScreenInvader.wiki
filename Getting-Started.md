@@ -7,4 +7,4 @@
 
 ### Getting Started - for Development
 
-See the onboard documentation [How to build a ScreenInvader Development Environment](https://github.com/screeninvader/ScreenInvader/wiki/How-to-build-a-ScreenInvader-development-environment)
+See the onboard documentation [How to build a ScreenInvader sd card image](https://github.com/screeninvader/ScreenInvader/wiki/How-to-build-a-ScreenInvader-sd-card-image)
