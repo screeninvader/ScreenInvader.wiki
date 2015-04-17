@@ -49,7 +49,7 @@ If gpg complains about needing a local (chroot) folder to store the key, make it
 #### Make a ScreenInvader disk image
 This takes up to an hour. please be patient.
 
-    git clone https://github.com/screeninvader/ScreenInvader
+    git clone https://github.com/screeninvader/ScreenInvader.git
     cd ScreenInvader
     make debug
 
