@@ -1,7 +1,4 @@
-
-This a guide for how to build a ScreenInvader development environment in the form of a QEMU-bootable disk image with _x86_64_ as the target ScreenInvader host architecture, allowing a ScreenInvader instance on common (PC) hardware.  
-
-By following these steps, you'll build a virtual ScreenInvader that you can boot and use to implement and test new features.
+This a guide for how to build a ScreenInvader sd card image. There are 2 targets: release and debug. "release" builds an armhf image that you can write to a sd card and boot with your Bananapi. "debug" builds a _x86_64_ image suitable for booting with QEMU _only_. If you want to test or implement new features you are strongly adviced to build a "debug" image.
 
 We will start with building a debian wheezy chroot with all required tools and dependencies and use that to create the actual Screeninvader image.
 
