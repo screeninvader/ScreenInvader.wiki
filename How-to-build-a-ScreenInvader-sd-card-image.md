@@ -25,13 +25,9 @@ We will start with building a debian wheezy chroot with all required tools and d
     echo "deb http://debian.inode.at/debian sid main" >> /etc/apt/sources.list
     dpkg --add-architecture armhf
     apt-get update
-    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs g++-arm-linux-gnueabihf u-boot-tools libncurses5-dev npm sshpass
+    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs g++-arm-linux-gnueabihf u-boot-tools libncurses5-dev npm sshpass node-ws
     ln -s /usr/bin/arm-linux-gnueabihf-gcc-4.9 /usr/bin/arm-linux-gnueabihf-gcc
     ln -s /usr/bin/nodejs /usr/bin/node
-
-#### Install wscat for automated testing
-
-    npm install -g ws  
 
 #### Start apt-cacher-ng and binfmt-support in chroot
 
