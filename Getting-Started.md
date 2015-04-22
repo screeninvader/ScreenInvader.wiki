@@ -1,10 +1,22 @@
-### Make sure you have Supported Hardware
+### Make sure you have supported hardware
 [Supported Hardware](https://github.com/screeninvader/ScreenInvader/wiki/supported-hardware)
 
 ### Getting Started - for Users
+Please note that there is no stable release yet.
 
-[Read the Wiki](https://github.com/screeninvader/ScreenInvader/wiki)
+##### Get a ScreenInvader disk image
+
+You can download the latest ScreenInvader armhf image from: http://176.9.60.212/release.cgi
+
+##### Write it to an SD-Card
+
+    #replace mmcblkX with the correct device name.
+    sudo dd if=image.dd of=/dev/mmcblkX
+
+##### Boot it
+
+    Insert the SD Card into your hardware.
 
 ### Getting Started - for Development
 
-See the onboard documentation [How to build a ScreenInvader sd card image](https://github.com/screeninvader/ScreenInvader/wiki/How-to-build-a-ScreenInvader-sd-card-image)
+You can download the latest ScreenInvader test image from  (http://176.9.60.212/debug.cgi)[here]
