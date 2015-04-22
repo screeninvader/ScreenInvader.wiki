@@ -1,3 +1,5 @@
+***If you're interesting in the ScreenInvader it is highly recommended you subscribe to the [mailing list](https://lists.metalab.at/mailman/listinfo/screeninvader)***
+
 The ScreenInvader is a debian based linux distribution, all about presenting content on a screen and sound system - it is best described as social tv.
 Its birthplace is the [Metalab Lounge](https://metalab.at/wiki/Lounge).
 
