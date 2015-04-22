@@ -6,7 +6,7 @@ Please note that there is no stable release yet.
 
 ##### Get a ScreenInvader disk image
 
-You can download the latest ScreenInvader armhf image from [http://176.9.60.212/release.cgi](here)
+You can download the latest ScreenInvader armhf image from [here](http://176.9.60.212/release.cgi)
 
 ##### Write it to an SD-Card
 
@@ -19,4 +19,4 @@ You can download the latest ScreenInvader armhf image from [http://176.9.60.212/
 
 ### Getting Started - for Development
 
-You can download the latest ScreenInvader test image from [http://176.9.60.212/debug.cgi](here)
+You can download the latest ScreenInvader test image from [here](http://176.9.60.212/debug.cgi)
