@@ -15,7 +15,7 @@ You can download the latest ScreenInvader armhf image from [here](http://176.9.6
 
 ##### Boot it
 
-    Insert the SD Card into your hardware.
+Insert the SD Card into your hardware and power it on.
 
 ### Getting Started - for Development
 
