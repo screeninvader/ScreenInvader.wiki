@@ -1,19 +1,19 @@
-# Get a disk image.
+### Get a disk image.
 
 
-# Install Qemu
+### Install Qemu
 
     apt-get install qemu-system
 
-# Boot the screeninvader
+### Boot the screeninvader
 You'll need to replace image.dd with a screeninvader image file.
 
-## Debug (amd64) image
+#### Debug (amd64) image
 <pre>
 runimage.sh -a amd64 image.dd
 </pre>
 
-## Release (armhf) image
+#### Release (armhf) image
 <pre>
 runimage.sh -a armhf image.dd
 </pre>
