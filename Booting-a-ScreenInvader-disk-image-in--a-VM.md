@@ -1,6 +1,3 @@
-### Get a disk image
-
-
 ### Install Qemu
 
     apt-get install qemu-system
