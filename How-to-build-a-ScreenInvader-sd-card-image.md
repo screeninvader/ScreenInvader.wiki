@@ -18,7 +18,6 @@ We will start with building a debian wheezy chroot with all required tools and d
     mount -t proc none proc
     mount -t sysfs none sys
     mount -t tmpfs none tmp
-    mount -t devpts none dev/pts
 
 #### Install additional dependencies in the chroot build-environment
 
