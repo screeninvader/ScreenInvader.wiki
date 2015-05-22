@@ -15,6 +15,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### *** At this point you are in the chroot environment
 
+    export PATH=/bin:/sbin:/usr/bin:/usr/sbin
     mount -t proc none proc
     mount -t sysfs none sys
     mount -t tmpfs none tmp
