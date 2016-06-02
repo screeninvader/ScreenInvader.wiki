@@ -10,7 +10,13 @@ We will start with building a debian wheezy chroot with all required tools and d
 
     mount --bind /dev ScreenInvaderBuild/dev
 
+#### Load required kernel modules
+
+   modprobe binfmt_misc
+   modprobe loop maxpart=63
+
 #### "chroot in" to the chroot environment
+
     chroot ScreenInvaderBuild /bin/bash
 
 #### *** At this point you are in the chroot environment
