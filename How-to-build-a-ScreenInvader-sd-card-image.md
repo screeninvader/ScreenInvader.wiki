@@ -12,8 +12,8 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Load required kernel modules
 
-   modprobe binfmt_misc
-   modprobe loop maxpart=63
+    modprobe binfmt_misc
+    modprobe loop maxpart=63
 
 #### "chroot in" to the chroot environment
 
