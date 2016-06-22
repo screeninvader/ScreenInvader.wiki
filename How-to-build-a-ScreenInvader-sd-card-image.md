@@ -17,7 +17,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### "chroot in" to the chroot environment
 
-    chroot ScreenInvaderBuild /bin/bash
+    chroot ScreenInvaderBuilb
 
 #### *** At this point you are in the chroot environment
 
