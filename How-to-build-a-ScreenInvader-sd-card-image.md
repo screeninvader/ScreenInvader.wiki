@@ -33,7 +33,6 @@ We will start with building a debian wheezy chroot with all required tools and d
     apt-get update
     apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs g++-arm-linux-gnueabihf u-boot-tools libncurses5-dev npm sshpass node-ws cpp-arm-linux-gnueabihf gcc-arm-linux-gnueabihf g++-5-arm-linux-gnueabihf cpp-5-arm-linux-gnueabihf gcc-5-arm-linux-gnueabihf-base gcc-5-arm-linux-gnueabihf
 
-    ln -s /usr/bin/arm-linux-gnueabihf-gcc-4.9 /usr/bin/arm-linux-gnueabihf-gcc
     ln -s /usr/bin/nodejs /usr/bin/node
 
 #### Start apt-cacher-ng and binfmt-support in chroot
@@ -53,10 +52,7 @@ Then, generate a key:
 
     gpg --gen-key
 
-If gpg complains about needing a local (chroot) folder to store the key, make it in the debroot and retry..
-
-#### Make a ScreenInvader disk image
-This takes up to an hour. please be patient.
+#### Make a ScreenInvader disk image (This takes up to an hour. please be patient.)
 
     git clone https://github.com/screeninvader/ScreenInvader.git
     cd ScreenInvader
