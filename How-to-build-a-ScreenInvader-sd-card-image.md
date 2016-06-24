@@ -4,7 +4,7 @@ We will start with building a debian wheezy chroot with all required tools and d
 
 #### Debootstrap a debian wheezy with build essentials
 
-    debootstrap --variant=buildd --arch amd64 wheezy ScreenInvaderBuild/ http://debian.inode.at/debian
+    debootstrap --variant=buildd --arch amd64 jessie ScreenInvaderBuild/ http://ftp.at.debian.org/debian/
 
 #### Setup the chroot environment to bind /dev tree
 
