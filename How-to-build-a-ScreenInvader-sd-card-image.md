@@ -28,7 +28,7 @@ We will start with building a debian jessie chroot with all required tools and d
 
 #### Install additional dependencies in the chroot build-environment
 
-    echo "deb http://debian.inode.at/debian sid main" >> /etc/apt/sources.list
+    # REMOVE ME! echo "deb http://debian.inode.at/debian sid main" >> /etc/apt/sources.list
     dpkg --add-architecture armhf
     apt-get update
     apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs g++-arm-linux-gnueabihf u-boot-tools libncurses5-dev npm sshpass node-ws cpp-arm-linux-gnueabihf gcc-arm-linux-gnueabihf g++-5-arm-linux-gnueabihf cpp-5-arm-linux-gnueabihf gcc-5-arm-linux-gnueabihf-base gcc-5-arm-linux-gnueabihf
