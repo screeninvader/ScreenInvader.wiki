@@ -30,7 +30,7 @@ We will start with building a debian jessie chroot with all required tools and d
 
     dpkg --add-architecture armhf
     apt-get update
-    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs u-boot-tools libncurses5-dev npm sshpass node-ws gcc-arm-none-eabi
+    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs u-boot-tools libncurses5-dev npm sshpass node-ws gcc-arm-none-eabi sudo
 
     ln -s /usr/bin/nodejs /usr/bin/node
 
