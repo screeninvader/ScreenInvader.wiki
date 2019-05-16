@@ -52,10 +52,10 @@ Then, generate a key:
     gpg --gen-key
 
 #### Install qemu-user-static workaround for release builds (versions older than 2.7 hang on git-clone)
-    wget http://ftp.at.debian.org/debian/pool/main/q/qemu/qemu-system_2.7+dfsg-1_amd64.deb
-    wget http://ftp.at.debian.org/debian/pool/main/q/qemu/qemu-user-static_2.7+dfsg-1_amd64.deb
-    dpkg -i qemu-system_2.7+dfsg-1_amd64.deb
-    dpkg -i qemu-user-static_2.7+dfsg-1_amd64.deb
+    wget http://ftp.at.debian.org/debian/pool/main/q/qemu/qemu-system_3.1+dfsg-7_amd64.deb
+    wget http://ftp.at.debian.org/debian/pool/main/q/qemu/qemu-user-static_3.1+dfsg-7_arm64.deb
+    dpkg -i qemu-system_3.1+dfsg-7_amd64.deb
+    dpkg -i qemu-user-static_3.1+dfsg-7_arm64.deb
 
 #### Make a ScreenInvader disk image (This takes up to an hour. please be patient.)
 
