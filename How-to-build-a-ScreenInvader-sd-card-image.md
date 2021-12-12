@@ -2,9 +2,9 @@ This a guide for how to build a ScreenInvader sd card image. There are 2 targets
 
 We will start with building a debian jessie chroot with all required tools and dependencies and use that to create the actual Screeninvader image.
 
-#### Debootstrap a debian jessie with build essentials
+#### Debootstrap a debian bullseye with build essentials
 
-    debootstrap --variant=buildd --arch amd64 jessie ScreenInvaderBuild/ http://ftp.at.debian.org/debian/
+    debootstrap --variant=buildd --arch amd64 bullseye ScreenInvaderBuild/ http://ftp.at.debian.org/debian/
 
 #### Setup the chroot environment to bind /dev tree
 
@@ -28,11 +28,9 @@ We will start with building a debian jessie chroot with all required tools and d
 
 #### Install additional dependencies in the chroot build-environment
 
-    dpkg --add-architecture armhf
+    dpkg --add-architecture aarch64
     apt-get update
-    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs u-boot-tools libncurses5-dev npm sshpass node-ws gcc-arm-none-eabi sudo
-
-    ln -s /usr/bin/nodejs /usr/bin/node
+    apt-get install binfmt-support qemu qemu-user-static debootstrap dosfstools parted kpartx apt-cacher-ng whois extlinux git-core dpkg-sig nodejs u-boot-tools libncurses5-dev npm sshpass node-ws gcc-arm-none-eabi sudo vim
 
 #### Start apt-cacher-ng and binfmt-support in chroot
 
@@ -50,12 +48,6 @@ You may first need to install rng-tools to generate enough entropy in the debroo
 Then, generate a key:
 
     gpg --gen-key
-
-#### Install qemu-user-static workaround for release builds (versions older than 2.7 hang on git-clone)
-    wget http://ftp.at.debian.org/debian/pool/main/q/qemu/qemu-system_3.1+dfsg-7_amd64.deb
-    wget http://ftp.at.debian.org/debian/pool/main/q/qemu/qemu-user-static_3.1+dfsg-7_arm64.deb
-    dpkg -i qemu-system_3.1+dfsg-7_amd64.deb
-    dpkg -i qemu-user-static_3.1+dfsg-7_arm64.deb
 
 #### Make a ScreenInvader disk image (This takes up to an hour. please be patient.)
 
